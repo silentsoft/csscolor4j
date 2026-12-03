@@ -72,6 +72,18 @@ public class ColorTest {
     }
 
     @Test
+    public void hslHueOutsideRangeTest() {
+        // CSS hue is an angle: it wraps around the color wheel.
+        Assertions.assertEquals("#ff0000", Color.hsl(360, 1, 0.5).getHex());
+        Assertions.assertEquals("#ff0000", Color.hsl(720, 1, 0.5).getHex());
+        Assertions.assertEquals("#00ff00", Color.hsl(480, 1, 0.5).getHex());
+        Assertions.assertEquals("#0000ff", Color.hsl(-120, 1, 0.5).getHex());
+        Assertions.assertEquals("#ff0000", Color.valueOf("hsl(1turn, 100%, 50%)").getHex());
+        Assertions.assertEquals("#ff0000", Color.valueOf("hsl(360, 100%, 50%)").getHex());
+        Assertions.assertEquals("#0000ff", Color.valueOf("hsl(-120deg, 100%, 50%)").getHex());
+    }
+
+    @Test
     public void hslSyntaxTest() {
         // https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#hsl_syntax_variations
 
