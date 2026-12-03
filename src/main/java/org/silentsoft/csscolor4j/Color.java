@@ -159,7 +159,14 @@ public class Color {
      */
     public static Color hsl(double hue, double saturation, double lightness, double opacity) {
         double _c = (1 - Math.abs((2 * lightness) - 1)) * saturation;
-        double _h = hue / 60;
+        double normalizedHue = hue % 360;
+        if (normalizedHue < 0) {
+            normalizedHue += 360;
+        }
+        if (normalizedHue >= 360) {
+            normalizedHue = 0;
+        }
+        double _h = normalizedHue / 60;
         double _x = _c * (1 - Math.abs((_h % 2) - 1));
         double[] _rgb = new double[]{ 0, 0, 0 };
         if (_h >= 0 && _h < 1) {
@@ -182,7 +189,7 @@ public class Color {
         int blue = (int) Math.round((_rgb[2] + _m) * 255);
 
         Color color = rgb(red, green, blue, opacity);
-        color.hue = hue;
+        color.hue = normalizedHue;
         color.saturation = saturation;
         color.lightness = lightness;
 
